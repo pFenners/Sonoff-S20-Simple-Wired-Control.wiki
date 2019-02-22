@@ -24,7 +24,7 @@ Follow the steps on the [README](../blob/master/README.md) file.
 
 ### Prepare the xPRO v3 controller
 By default the xPRO v3 has PWM enabled on the spindle control pin, this is not ideal for controlling a relay as it will be switching on and off rapidly. It is possible to disable the PWM output (VARIABLE_SPINDLE variable) but this will cause the Z-limit D11 pin and spindle enable D12 pin to be switched. I wanted to keep my Z-Limit switches connected as they were.
-You can also use USE_SPINDLE_DIR_AS_ENABLE_PIN which will use pin D13 (Spindle Direction on the xPro) but I had trouble with this causing false triggers during initial power on of the xPRO (due to the onboard LED).
+You can also use USE_SPINDLE_DIR_AS_ENABLE_PIN which will use pin D13 (Spindle Direction on the xPro) but I had trouble with this causing false triggers during initial power on of the xPRO (due to the onboard LED and the Arduino boot loader).
 
 I opted for a different solution:
 
