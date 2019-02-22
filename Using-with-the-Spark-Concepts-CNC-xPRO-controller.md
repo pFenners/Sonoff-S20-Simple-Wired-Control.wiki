@@ -1,30 +1,28 @@
-# Background
+## Background
 - I have an OX CNC machine the uses the xPRO v3 controller: https://github.com/Spark-Concepts/xPRO/wiki
 - I wanted the xPRO to be able to turn on and off my Makita router and Dust Vac when a CNC job is started (both run off of 240v).
 
-# Problem
+## Problem
 - The xPRO v3 has spindle control but this is not capable of controlling mains powered devices without the use of an external relay
 - The spindle control is by default PWM (on v3 of the controller) but my Makita is a simple on/off router
 
-# Solution
-My solution is to use two Sonoff S20's flashed with custom firmware. Both will be connected to the xPRO controller and will be toggled on and off when the M03 and M05 g-code commands are processed by the controller.
+## Solution
+My solution is to use two [Sonoff S20's](https://www.itead.cc/smart-socket.html) flashed with custom firmware. Both will be connected to the xPRO controller and will be toggled on and off when the M03 and M05 g-code commands are processed by the controller.
 
 You can connect multiple S20's to the same pin on the xPRO to control multiple devices (in my case both the Router and Vac).
 
-# Why use the Sonoff S20?
+## Why use the Sonoff S20?
 - I had some spare lying around (they are cheap).
 - The have mains rated relays and handle loads up to 10A.
 - There are plenty of guides around on how to customise them.
 - They are enclosed so will keep me safely away from mains voltage.
 
+#How to
 
-How to
--------
+## Prepare the Sonoff S20
+Follow the steps on the [README](../Sonoff-S20-Simple-Wired-Control/README.md) file.
 
-# Prepare the Sonoff S20
-Follow the steps on the [README]( Sonoff-S20-Simple-Wired-Control/README.md) file.
-
-# Prepare the xPRO v3 controller
+## Prepare the xPRO v3 controller
 By default the xPRO v3 has PWM enabled on the spindle control pin, this is not ideal for controlling a relay as it will be switching on and off rapidly. It is possible to disable the PWM output but this will cause the Z-limit D11 pin and spindle enable D12 pin to be switched. I wanted to keep my Z-Limit switches connected as they were, so opted for a different solution.
 
 - Modify GRBL to use the Coolant enable pin on the xPRO as spindle control.
@@ -34,14 +32,12 @@ By default the xPRO v3 has PWM enabled on the spindle control pin, this is not i
 
 # Connect it all up
 
-Connect GND from the S20 to a GND pin on the xPRO
-Connect the input pin on the S20 to the **Coolant enable pin** on the xPRO
+- Connect GND from the S20 to a GND pin on the xPRO
+- Connect the input pin on the S20 to the **Coolant enable pin** on the xPRO
 
 # Test is out!
 
 In your favourite g-code sender send an M03 command, this should turn on the device connected to the S20.
 Enter M05 to switch them off again.
 
-BONUS (Fusion 360 custom GRBL post processor)
------
-
+#BONUS (Fusion 360 custom GRBL post processor)
