@@ -23,11 +23,17 @@ You can connect multiple S20's to the same pin on the xPRO to control multiple d
 Follow the steps on the [README](../blob/master/README.md) file.
 
 ### Prepare the xPRO v3 controller
-By default the xPRO v3 has PWM enabled on the spindle control pin, this is not ideal for controlling a relay as it will be switching on and off rapidly. It is possible to disable the PWM output but this will cause the Z-limit D11 pin and spindle enable D12 pin to be switched. I wanted to keep my Z-Limit switches connected as they were, so opted for a different solution.
+By default the xPRO v3 has PWM enabled on the spindle control pin, this is not ideal for controlling a relay as it will be switching on and off rapidly. It is possible to disable the PWM output (VARIABLE_SPINDLE variable) but this will cause the Z-limit D11 pin and spindle enable D12 pin to be switched. I wanted to keep my Z-Limit switches connected as they were.
+You can also use USE_SPINDLE_DIR_AS_ENABLE_PIN which will use pin D13 (Spindle Direction on the xPro) but I had trouble with this causing false triggers during initial power on of the xPRO (due to the onboard LED).
+
+I opted for a different solution:
 
 - Modify GRBL to use the Coolant enable pin on the xPRO as spindle control.
-** TODO add info here on GRBL pin mapping change. cpu_map/cpu_map_atmega328p.h **
-
+  -- Download the latest version of grbl from https://github.com/grbl/grbl.
+  -- Modify the cpu_map/cpu_map_atmega328p.h file:
+    -- Change line 76 from `#define SPINDLE_ENABLE_DDR    DDRB` to `#define SPINDLE_ENABLE_DDR    DDRC`
+    -- Change line 77 from `#define SPINDLE_ENABLE_PORT   PORTB` to `#define SPINDLE_ENABLE_PORT   PORTC`
+    -- This switches spindle enable to pin A3 (Coolant Enable on the xPro)
 - Upload modified GRBL to xPRO: https://github.com/Spark-Concepts/xPRO/wiki/3.-Updating-GRBL-Firmware#method-2-via-the-arduino-ide-all-platforms
 
 ### Connect it all up
