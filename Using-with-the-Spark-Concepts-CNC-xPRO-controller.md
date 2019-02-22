@@ -22,6 +22,8 @@ You can connect multiple S20's to the same pin on the xPRO to control multiple d
 ### Prepare the Sonoff S20
 Follow the steps on the [README](../blob/master/README.md) file.
 
+![s20_inside](https://user-images.githubusercontent.com/33573565/53252224-52a4f180-36b6-11e9-99c9-c447d770e654.png)
+
 ### Prepare the xPRO v3 controller
 By default the xPRO v3 has PWM enabled on the spindle control pin, this is not ideal for controlling a relay as it will be switching on and off rapidly. It is possible to disable the PWM output (VARIABLE_SPINDLE variable) but this will cause the Z-limit D11 pin and spindle enable D12 pin to be switched. I wanted to keep my Z-Limit switches connected as they were.
 You can also use USE_SPINDLE_DIR_AS_ENABLE_PIN which will use pin D13 (Spindle Direction on the xPro) but I had trouble with this causing false triggers during initial power on of the xPRO (due to the onboard LED and the Arduino boot loader).
@@ -44,6 +46,8 @@ I opted for a different solution:
 
 - Connect GND from the S20 to a GND pin on the xPRO
 - Connect the input pin on the S20 to the **Coolant enable pin** on the xPRO
+
+![sonoff_connected](https://user-images.githubusercontent.com/33573565/53252327-87b14400-36b6-11e9-8da0-5f47e0995bca.png)
 
 ### Test it out!
 
