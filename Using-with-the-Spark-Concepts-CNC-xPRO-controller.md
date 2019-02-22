@@ -20,7 +20,7 @@ You can connect multiple S20's to the same pin on the xPRO to control multiple d
 # How to
 
 ## Prepare the Sonoff S20
-Follow the steps on the [README](../README.md) file.
+Follow the steps on the [README](../blob/master/README.md) file.
 
 ## Prepare the xPRO v3 controller
 By default the xPRO v3 has PWM enabled on the spindle control pin, this is not ideal for controlling a relay as it will be switching on and off rapidly. It is possible to disable the PWM output but this will cause the Z-limit D11 pin and spindle enable D12 pin to be switched. I wanted to keep my Z-Limit switches connected as they were, so opted for a different solution.
