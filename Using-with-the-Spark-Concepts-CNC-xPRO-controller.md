@@ -41,3 +41,7 @@ In your favourite g-code sender send an M03 command, this should turn on the dev
 Enter M05 to switch them off again.
 
 # BONUS (Fusion 360 custom GRBL post processor)
+If you use Fusion 360 CAM you will have experience issues using the default GRBL post-processor. The grblModded.cps post-processer can be used instead (found in the bonus folder). This has the following enhancements:
+* Adds M05 at the end of the job to turn off the spindle
+* Removes the tool change commands which are typically a source of errors if using UGS
+* Disables G28 by default
