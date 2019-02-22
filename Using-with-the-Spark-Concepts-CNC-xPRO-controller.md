@@ -29,11 +29,15 @@ You can also use USE_SPINDLE_DIR_AS_ENABLE_PIN which will use pin D13 (Spindle D
 I opted for a different solution:
 
 - Modify GRBL to use the Coolant enable pin on the xPRO as spindle control.
-  -- Download the latest version of grbl from https://github.com/grbl/grbl.
-  -- Modify the cpu_map/cpu_map_atmega328p.h file:
-    -- Change line 76 from `#define SPINDLE_ENABLE_DDR    DDRB` to `#define SPINDLE_ENABLE_DDR    DDRC`
-    -- Change line 77 from `#define SPINDLE_ENABLE_PORT   PORTB` to `#define SPINDLE_ENABLE_PORT   PORTC`
-    -- This switches spindle enable to pin A3 (Coolant Enable on the xPro)
+  - Download the latest version of grbl from https://github.com/grbl/grbl.
+  - Modify the cpu_map/cpu_map_atmega328p.h file:
+    - Change line 76 from 
+        `#define SPINDLE_ENABLE_DDR    DDRB` to 
+        `#define SPINDLE_ENABLE_DDR    DDRC`
+    - Change line 77 from 
+        `#define SPINDLE_ENABLE_PORT   PORTB` to 
+        `#define SPINDLE_ENABLE_PORT   PORTC`
+    - This switches spindle enable to pin A3 (Coolant Enable on the xPro)
 - Upload modified GRBL to xPRO: https://github.com/Spark-Concepts/xPRO/wiki/3.-Updating-GRBL-Firmware#method-2-via-the-arduino-ide-all-platforms
 
 ### Connect it all up
@@ -41,7 +45,7 @@ I opted for a different solution:
 - Connect GND from the S20 to a GND pin on the xPRO
 - Connect the input pin on the S20 to the **Coolant enable pin** on the xPRO
 
-### Test is out!
+### Test it out!
 
 In your favourite g-code sender send an M03 command, this should turn on the device connected to the S20.
 Enter M05 to switch them off again.
